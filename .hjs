@@ -1,0 +1,75 @@
+<!DOCTYPE html>                                                                            
+<html>
+<head>
+    <title>Random Color Generator</title>
+
+    <style>
+        body {
+            background-color: white;
+            font-family: Arial;
+            text-align: center;
+            padding-top: 120px;
+
+            /* smooth color change */
+            transition: background-color 0.5s;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Random Color Generator</h1>
+
+    <button onclick="changeColor()">Change Color</button>
+    <button onclick="resetColor()">Reset</button>
+
+    <h2 id="colorName">Color Name: White</h2>
+
+    <script>
+
+
+        var colors = [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "purple",
+            "orange",
+            "pink",
+            "cyan",
+            "lime",
+            "brown",
+            "teal",
+            "gray"
+        ];
+
+        function changeColor() {
+
+            var number = Math.floor(Math.random() * colors.length);
+
+            document.body.style.backgroundColor = colors[number];
+            document.getElementById("colorName").innerHTML =
+                "Color Name: " + colors[number];
+        }
+
+        function resetColor() {
+
+            document.body.style.backgroundColor = "white";
+            document.getElementById("colorName").innerHTML =
+                "Color Name: White";
+        }
+    </script>
+
+</body>
+</html>
